@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// 关于我
+model About {
+  id        Int      @id @default(1)
+  name      String
+  motto     String   @default("")
+  headline  String
+  avatarUrl String   @default("")
+  bio       String
+  skills    String   @default("[]") // JSON 数组存储为字符串
+  updatedAt DateTime @updatedAt
+}
+
+// 项目
+model Project {
+  id           String   @id @default(uuid())
+  title        String
+  description  String
+  tags         String   @default("[]") // JSON 数组
+  imageUrl     String   @default("")
+  liveUrl      String   @default("")
+  githubUrl    String   @default("")
+  contributors String   @default("[]") // JSON 数组
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// 时间线
+model TimelineEntry {
+  id          String   @id @default(uuid())
+  title       String
+  organization String
+  startDate   String
+  endDate     String?
+  description String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 博客
+model Blog {
+  id          String   @id @default(uuid())
+  title       String
+  content     String
+  summary     String   @default("")
+  tags        String   @default("[]") // JSON 数组
+  coverImage  String   @default("")
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 留言
+model Message {
+  id        String   @id @default(uuid())
+  name      String
+  contact   String
+  content   String
+  timestamp DateTime @default(now())
+}
+
+// 壁纸
+model Wallpaper {
+  id          String   @id @default(uuid())
+  title       String
+  description String   @default("")
+  url         String
+  thumbnail   String   @default("")
+  category    String   @default("")
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 社交链接
+model SocialLink {
+  id       Int    @id @default(autoincrement())
+  platform String
+  icon     String
+  url      String
+  order    Int    @default(0)
+}
+
+// 访客记录
+model Visit {
+  id        String   @id @default(uuid())
+  ip        String
+  location  String   @default("")
+  userAgent String
+  path      String
+  timestamp DateTime @default(now())
+}
